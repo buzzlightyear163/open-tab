@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Open Tab</title>
+<meta name="claude:search" content="Open Tab, a public AI anyone can ask for free while a shared budget lasts. A 3D bar room with a blue browser-tab character called Tab, a menu of question styles, a dollar slider with a crowd of tabs, open books with receipts, house rules and a share-your-receipt image.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One public AI account. Funded by trading fees. Ask anything for free until the tab runs out.">
+<meta property="og:title" content="Open Tab: this AI is on the house"><meta property="og:description" content="One public AI account. Funded by trading fees."><meta property="og:image" content="og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+<section class="home" id="home">
+<canvas id="room" aria-label="A small bar room. Tab, a blue browser-tab character, sits on the counter between a till and a jar of coins."></canvas>
+<nav><a class="logo" href="#home"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M0 28c4 0 5-2 5-6V9c0-6 3-9 9-9h6c6 0 9 3 9 9v13c0 4 1 6 5 6z" fill="#2450f0"/><ellipse cx="13.5" cy="13" rx="2" ry="3.4" fill="#fff"/><ellipse cx="21" cy="13" rx="2" ry="3.4" fill="#fff"/></svg>Open Tab</a><a class="sw wide" href="#menu">Menu</a><a class="sw wide" href="#books">Books</a><span class="sp"></span>
+<button class="sw" id="lights">Lights</button><button class="sw" id="music" aria-pressed="false">Radio</button><a class="buy" href="#coin">$TAB</a></nav>
+<div class="col">
+<div id="intro"><h1>This AI is on the house.</h1><p class="sub">One public AI account. Funded by trading fees. Ask anything for free until the tab runs out.</p></div>
+<section class="talk" id="talk" hidden aria-live="polite"><div class="th"><span id="q"></span><button id="clear">Clear</button></div><div id="ans"></div><div class="rc" id="rc" hidden></div></section><div class="after" id="after" hidden><button id="share">Share receipt</button><span id="left"></span></div>
+<div class="dock"><div class="order" id="order" hidden><span></span><button type="button" id="unorder">Remove</button></div><form class="ask" id="form"><input id="ask" autocomplete="off" maxlength="600" placeholder="Ask Tab anything" aria-label="Your question"><button id="send">Ask</button></form>
+<div class="chips" id="chips"></div></div>
+</div>
+<div class="say" id="say" role="status"></div><div id="tip"></div>
+<div class="pop" id="pop" hidden></div>
+<div class="till"><button id="b1"><strong id="bud">-</strong>left on the tab</button><button id="b2"><strong id="cnt">-</strong>questions paid</button><button id="b3"><strong id="avg">-</strong>average question</button><p class="note" id="note"></p></div>
+</section>
+<section class="menu" id="menu"><div class="in">
+<div class="mh"><h2>Order something.</h2><p>Same AI, six ways to serve it. Pick one and Tab takes it from there.</p></div>
+<ul id="items"></ul>
+</div></section>
+
+<section class="buys" id="buys"><div class="in">
+<div class="bl"><h2>What a dollar buys.</h2>
+<p class="big"><strong id="ansN"></strong> answers</p>
+<label for="usd">with <b id="usdN"></b> in the jar</label>
+<input type="range" id="usd" min="1" max="200" value="25">
+<p id="basis"></p></div>
+<div class="br"><canvas id="crowd" role="img" aria-label="A crowd of small tabs, one for each dollar in the jar."></canvas><p>One tab per dollar. Tap them.</p></div>
+</div></section>
+
+<section class="books" id="books"><div class="in">
+<h2>The books are open.</h2><p class="lead">Every dollar in, every answer out. Costs come straight from the AI bill, one line per question.</p>
+<div class="bar" id="bar"><div><i></i></div><p><span><b id="bSpent"></b> spent on answers</span><span><b id="bLeft"></b> still on the tab</span></p></div>
+<div class="two"><div><h3>Money in</h3><div class="tb"><table id="tin"></table></div></div>
+<div class="roll"><h3>Receipts</h3><div class="tb"><table id="tout"></table></div></div></div>
+<p class="raw" id="raw"></p>
+</div></section>
+
+<section class="rules" id="rules"><div class="in">
+<div class="rl"><h2>House rules.</h2>
+<div class="card" id="card"><div class="ct"><b>Your card today</b><span id="cardN"></span></div><div class="st" id="stamps"></div></div></div>
+<div class="rr">
+<details open><summary>Who pays for this?</summary><p>People trading $TAB. Creator fees from the coin are claimed, turned into AI credit and logged in the books with the transaction. You never pay for an answer.</p></details>
+<details><summary>What happens when the money runs out?</summary><p>The sign flips to Closed and Tab stops answering. Nothing runs on credit. When new fees are added, the lights come back on by themselves.</p></details>
+<details><summary>Why is there a daily limit?</summary><p>So one person or one bot cannot drink the whole tab. Everyone gets <span class="pd">20</span> questions a day, and the tab has a ceiling on how much it can spend per hour.</p></details>
+<details><summary>Do you save what I ask?</summary><p>No. The books store time, tokens and cost, never your question or the answer. The question is sent to the AI provider to be answered, so leave out passwords and private details.</p></details>
+<details><summary>Which AI is it?</summary><p>Claude Haiku 5.5, reached through Vercel AI Gateway. It lists at $0.10 per million tokens in and $0.50 per million out. Open Tab is an independent project and is not affiliated with either company.</p></details>
+<details><summary>Can I trust the answers?</summary><p>Check anything that matters. Tab has no live data and can be wrong. It does not give trading advice.</p></details>
+</div></div></section>
+
+<section class="coin" id="coin"><div class="in">
+<h2>Keep the tab open.</h2><p>$TAB trades, the jar fills, the AI answers. That is the whole business.</p>
+<div class="ca" id="ca" hidden><code></code><button>Copy</button></div>
+<div class="go"><a class="b1" id="buyl" hidden target="_blank" rel="noopener">Buy $TAB</a><a class="b2" id="xl" hidden target="_blank" rel="noopener">Follow on X</a><a class="b2" href="#home" id="askl">Ask Tab something</a></div></div>
+<button class="giant" id="giant" aria-label="Poke Tab"><svg viewBox="0 0 640 330" aria-hidden="true"><path d="M0 330c62 0 84-30 84-92V150C84 50 134 0 234 0h172c100 0 150 50 150 150v88c0 62 22 92 84 92z" fill="#2450f0"/><g id="gx" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M462 58l30 30M492 58l-30 30"/></g><g id="ge"><g class="ey"><ellipse cx="256" cy="160" rx="27" ry="43" fill="#0d1430"/><circle cx="265" cy="141" r="9" fill="#fff"/></g><g class="ey"><ellipse cx="384" cy="160" rx="27" ry="43" fill="#0d1430"/><circle cx="393" cy="141" r="9" fill="#fff"/></g><path d="M297 216a24 22 0 0 0 46 0" fill="none" stroke="#0d1430" stroke-width="11" stroke-linecap="round"/></g></svg></button>
+<p class="fine">$TAB is a memecoin. It gives no ownership and no promise of profit. Independent project.</p>
+</section>
+</main>
+<dialog id="dlg" aria-label="Your receipt"><img id="shot" alt="Your receipt from Open Tab"><div><button id="save">Save image</button><a id="post" target="_blank" rel="noopener">Post on X</a><button id="dx">Close</button></div></dialog>
+<script src="config.js"></script><script src="app.js"></script><script src="vendor/three.min.js"></script><script src="room.js"></script>
+</body></html>

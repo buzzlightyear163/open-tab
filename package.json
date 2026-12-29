@@ -1,0 +1,9 @@
+{
+  "name": "open-tab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "test": "node test/server.mjs" },
+  "dependencies": { "@vercel/functions": "^3.0.0" },
+  "devDependencies": { "@electric-sql/pglite": "^0.6.4" }
+}
