@@ -39,7 +39,7 @@ const nl=new T.PointLight('#ff3355',0,5,1.6);nl.position.set(-2.2,3.9,-1.2);sc.a
 /* tab board */
 const [bx,bt]=canvasTex(640,560);const bd=new T.Group();bd.position.set(2.45,3.35,-1.88);sc.add(bd);
 add(rbox(1.96,1.74,.12,.1),M('#fff6df',.5),0,0,0,bd);const face=add(new T.PlaneGeometry(1.76,1.54),new T.MeshStandardMaterial({map:bt,roughness:.9}),0,0,.075,bd);face.castShadow=false;act(face,'Money out',()=>openPop('out'));
-drawBoard=()=>{neon();const c=bx;c.fillStyle='#17362c';c.fillRect(0,0,640,560);c.fillStyle='#ffc62e';c.font='700 62px "Familjen Grotesk",sans-serif';c.textAlign='left';c.fillText("Tonight's tab",40,92);boardRows().forEach(([n,v],i)=>{const y=182+i*80;c.fillStyle='#fff6df';c.font='600 46px "Familjen Grotesk",sans-serif';c.textAlign='left';c.fillText(n,40,y);c.textAlign='right';c.fillText(money(v),600,y);c.fillStyle='#ffffff30';c.fillRect(40,y+20,560,3)});bt.needsUpdate=true};
+drawBoard=()=>{neon();const c=bx;c.fillStyle='#17362c';c.fillRect(0,0,640,560);c.fillStyle='#ffc62e';c.font='700 62px "Familjen Grotesk",sans-serif';c.textAlign='left';c.fillText("Tonight's tab",40,92);if(!outs.length){c.fillStyle='#fff6df';c.font='600 46px "Familjen Grotesk",sans-serif';c.textAlign='left';c.fillText('Ask the first one.',40,190);c.fillText('It is on the house.',40,256)}boardRows().forEach(([n,v],i)=>{const y=182+i*80;c.fillStyle='#fff6df';c.font='600 46px "Familjen Grotesk",sans-serif';c.textAlign='left';c.fillText(n,40,y);c.textAlign='right';c.fillText(money(v),600,y);c.fillStyle='#ffffff30';c.fillRect(40,y+20,560,3)});bt.needsUpdate=true};
 drawBoard();document.fonts?.load('700 40px "Familjen Grotesk"').then(drawBoard);
 
 /* shelf and radio */
