@@ -30,7 +30,7 @@ export async function POST(req) {
       headers: { authorization: `Bearer ${process.env.AI_GATEWAY_API_KEY || req.headers.get('x-vercel-oidc-token') || process.env.VERCEL_OIDC_TOKEN || ''}`, 'content-type': 'application/json' },
       body: JSON.stringify({ model: MODEL, stream: true, stream_options: { include_usage: true }, max_tokens: 600, reasoning: { enabled: false }, messages: [{ role: 'system', content: system }, ...m.map(({ role, content }) => ({ role, content }))] }) });
   } catch (e) { console.error('gateway', e?.message); await end(0, 0, 0, false).catch(() => {}); return json({ error: 'model' }, 502); }
-  if (!up.ok || !up.body) { console.error('gateway', up.status, (await up.text().catch(() => '')).slice(0, 300)); await end(0, 0, 0, false).catch(() => {}); return json({ error: up.status === 402 ? 'empty' : 'model' }, 502); }
+  if (!up.ok || !up.body) { console.error('gateway', up.status, (await up.text().catch(() => '')).slice(0, 300)); await end(0, 0, 0, false).catch(() => {}); return json({ error: up.status === 402 || up.status === 403 ? 'empty' : 'model' }, 502); }
 
   // The answer is read to its end even if the visitor leaves, so the books always get the real cost.
   const enc = new TextEncoder(), pipe = new TransformStream(), w = pipe.writable.getWriter(); let gone = false;
